@@ -9,28 +9,87 @@ import java.util.Random;
  */
 public class RecipeBook
 {
-    private String title;
-    private ArrayList<Recipe> recipes;
-    private int preparationTime;
-    private String instructions;   
+private ArrayList<Recipe> recipes;
+private int preparationTime;
+private String instructions;   
+private String title;
+private ArrayList<Recipe> breakfastRecipes;
+private ArrayList<Recipe> lunchRecipes;
+private ArrayList<Recipe> dinnerRecipes;
+private ArrayList<Recipe> dessertRecipes;
+public RecipeBook()
+{
+    recipes = new ArrayList<Recipe>();
+    breakfastRecipes = new ArrayList<Recipe>();
+    lunchRecipes = new ArrayList<Recipe>();
+    dinnerRecipes = new ArrayList<Recipe>();
+    dessertRecipes = new ArrayList<Recipe>();
 
-    /**
-     * Constructor for objects of class RecipeBook
-     */
-    public RecipeBook(String title)
+    loadRecipes();
+}
+ public void addRecipe(String title, int preparationTime,
+                      String instructions, String category,
+                      String... ingredients)
+{
+    Recipe recipe = new Recipe(title, preparationTime,
+                               instructions);
+
+    recipe.setCategory(category);
+
+    for (String ingredient : ingredients)
     {
-        this.title= title;
-        recipes= new ArrayList<>();
+        recipe.addIngredient(ingredient);
     }
 
-    
-    public void addRecipe( String title,Recipe recipe)
+    recipes.add(recipe);
+
+    if (category.equals("Breakfast"))
     {
+        breakfastRecipes.add(recipe);
+    }
+
+    if (category.equals("Lunch"))
+    {
+        lunchRecipes.add(recipe);
+    }
+
+    if (category.equals("Dinner"))
+    {
+        dinnerRecipes.add(recipe);
+    }
+
+    if (category.equals("Dessert"))
+    {
+        dessertRecipes.add(recipe);
+    }
+}   
+
+public void addRecipe( String title,int preparationTime, String instructions, String category)
+    {
+        
         recipes.add(new Recipe(title,preparationTime, instructions));
-        recipes.add(recipe);
     }
+    public ArrayList<Recipe> getBreakfastRecipes()
+{
+    return breakfastRecipes;
+}
+
+public ArrayList<Recipe> getLunchRecipes()
+{
+    return lunchRecipes;
+}
+
+public ArrayList<Recipe> getDinnerRecipes()
+{
+    return dinnerRecipes;
+}
+
+public ArrayList<Recipe> getDessertRecipes()
+{
+    return dessertRecipes;
+}
     
-    public boolean removeRecipe(String title){
+public boolean removeRecipe(String title){
         for ( int i = 0; i < recipes.size() ; i++){
             if ( recipes.get(i).getTitle().equals(title)){
                 recipes.remove(i);
@@ -39,8 +98,39 @@ public class RecipeBook
         }
         return false;
     }
-    
-    public Recipe searchRecipe(String title)
+private void loadRecipes()
+    {
+    addRecipe("Pizza", 30, "Add toppings and bake.",
+              "Dinner", "Dough", "Cheese", "Tomato sauce");
+
+    addRecipe("Pasta", 20, "Boil pasta and add sauce.",
+              "Dinner", "Pasta", "Tomato sauce", "Parmesan");
+
+    addRecipe("Burger", 25, "Cook meat and assemble burger.",
+              "Lunch", "Beef", "Bread", "Cheese", "Lettuce");
+
+    addRecipe("Pancakes", 15, "Mix batter and cook in a pan.",
+              "Breakfast", "Flour", "Milk", "Eggs", "Sugar");
+
+    addRecipe("Salad", 10, "Chop and mix vegetables.",
+              "Lunch", "Lettuce", "Tomatoes", "Cucumber");
+
+    addRecipe("Omelette", 10, "Beat eggs and cook in a pan.",
+              "Breakfast", "Eggs", "Cheese", "Butter");
+
+    addRecipe("Sandwich", 5, "Add ingredients between bread.",
+              "Lunch", "Bread", "Turkey", "Cheese");
+
+    addRecipe("Tacos", 20, "Cook filling and fill tortillas.",
+              "Dinner", "Tortillas", "Beef", "Cheese");
+
+    addRecipe("Cookies", 25, "Mix ingredients and bake.",
+              "Dessert", "Flour", "Sugar", "Butter", "Chocolate chips");
+
+    addRecipe("French Toast", 15, "Dip bread in eggs and fry.",
+              "Breakfast", "Bread", "Eggs", "Milk", "Cinnamon");
+    }       
+public Recipe searchRecipe(String title)
     {
     for (Recipe recipe : recipes)
     {
@@ -56,11 +146,11 @@ public class RecipeBook
     {
     for (Recipe recipe : recipes)
     {
-        System.out.println(recipe.getRecipeDetails());
-        System.out.println("----------------");
+        recipe.displayRecipe();
     }
-    }
-    public ArrayList<Recipe> filterByCategory(String category)
+}
+    
+public ArrayList<Recipe> filterByCategory(String category)
     {
     ArrayList<Recipe> result = new ArrayList<>();
 
@@ -74,7 +164,7 @@ public class RecipeBook
 
     return result;
     }    
-    public Recipe suggestRecipe(String category)
+public Recipe suggestRecipe(String category)
     {
     ArrayList<Recipe> result = filterByCategory(category);
 
@@ -85,7 +175,61 @@ public class RecipeBook
 
         return result.get(index);
     }
-
+    
+    
     return null;
     }
+    public void displayByCategory(String category)
+{
+    for (Recipe recipe : recipes)
+    {
+        if (recipe.getCategory().equalsIgnoreCase(category))
+        {
+            recipe.displayRecipe();
+        }
+    }
+}
+public void searchByIngredient(String ingredient)
+{
+    for (Recipe recipe : recipes)
+    {
+        for (String item : recipe.getIngredients())
+        {
+            if (item.equalsIgnoreCase(ingredient))
+            {
+                recipe.displayRecipe();
+            }
+        }
+    }
+}
+public void displayQuickRecipes(int maxTime)
+{
+    for (Recipe recipe : recipes)
+    {
+        if (recipe.getpreparationtime() <= maxTime)
+        {
+            recipe.displayRecipe();
+        }
+    }
+}
+
+public void displayStatistics()
+{
+    System.out.println("Total: " + recipes.size());
+    System.out.println("Breakfast: " + breakfastRecipes.size());
+    System.out.println("Lunch: " + lunchRecipes.size());
+    System.out.println("Dinner: " + dinnerRecipes.size());
+    System.out.println("Dessert: " + dessertRecipes.size());
+}
+public void testFilter()
+{
+    ArrayList<Recipe> result = filterByCategory("Dinner");
+
+    System.out.println(result.size());
+
+    for (Recipe recipe : result)
+    {
+        System.out.println(recipe.getTitle());
+    }
+}
 }

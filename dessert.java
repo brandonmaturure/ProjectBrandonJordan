@@ -8,24 +8,34 @@
 public class dessert extends Recipe
 {
     // instance variables - replace the example below with your own
-    private boolean requiresRefrigeration;
+private boolean requiresRefrigeration;
     
 
-    /**
+/**
      * Constructor for objects of class dessert
      */
+    
+    
     public dessert(String title, int preparationTime, String instructions, boolean requiresRefrigeration)
     {
                 super (title, preparationTime, instructions);
                 this.requiresRefrigeration = requiresRefrigeration;
     
     }
-
-    public String getCategory(){
+    
+     
+public String getCategory(){
         return "Dessert";
     }
     
-    public boolean requiresRefrigeration(){
+public boolean requiresRefrigeration(){
         return requiresRefrigeration;
     }
+ public void showAllRecipes(RecipeBook book)
+{
+    for (Recipe recipe : book.getDessertRecipes())
+    {
+        recipe.displayRecipe();
+    }
+}
 }

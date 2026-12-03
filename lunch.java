@@ -8,9 +8,9 @@
 public class lunch extends Recipe
 {
     // instance variables - replace the example below with your own
-    private boolean portable;
+private boolean portable;
 
-    /**
+/**
      * Constructor for objects of class lunch
      */
     public lunch(String title, int preparationTime, String instructions, boolean portable)
@@ -18,11 +18,18 @@ public class lunch extends Recipe
         super (title, preparationTime, instructions);
         this.portable = portable;
     }
-
-    public String getCategory(){
+public void showAllRecipes(RecipeBook book)
+{
+    for (Recipe recipe : book.getLunchRecipes())
+    {
+        recipe.displayRecipe();
+    }
+}
+public String getCategory(){
         return "Lunch";
     }
-    public boolean isPortable(){
+public boolean isPortable(){
         return portable;
     }
+
 }

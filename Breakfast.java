@@ -9,24 +9,30 @@
 
 public class Breakfast extends Recipe
 {
-    private boolean quickPreparation;
+private boolean quickPreparation;
 
-    public Breakfast(String title, int preparationTime,
+public Breakfast(String title, int preparationTime,
                      String instructions,
                      boolean quickPreparation)
     {
         super(title, preparationTime, instructions);
         this.quickPreparation = quickPreparation;
     }
-
-    public String getCategory()
+public void showAllRecipes(RecipeBook book)
+{
+    for (Recipe recipe : book.getBreakfastRecipes())
+    {
+        recipe.displayRecipe();
+    }
+}
+public String getCategory()
     {
         return "Breakfast";
     }
 
-    public boolean isQuickPreparation()
+public boolean isQuickPreparation()
     {
         return quickPreparation;
     }
-
+    
 }
