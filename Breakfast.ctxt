@@ -1,0 +1,9 @@
+#BlueJ class context
+#Wed Dec 02 22:15:11 EST 2026
+comment0.target=Breakfast
+comment0.text=\r\n Write a description of class Breakfast here.\r\n\r\n @author (your name)\r\n @version (a version number or a date)\r\n
+comment1.params=title preparationTime instructions quickPreparation
+comment1.target=Breakfast(java.lang.String, int, java.lang.String, boolean)
+comment2.target=java.lang.String getCategory()
+comment3.target=boolean isQuickPreparation()
+numComments=4
