@@ -1,12 +1,19 @@
 #BlueJ class context
+#Wed Dec 02 22:15:11 EST 2026
 comment0.target=RecipeBook
-comment0.text=\r\n\ Write\ a\ description\ of\ class\ RecipeBook\ here.\r\n\r\n\ @author\ (your\ name)\r\n\ @version\ (a\ version\ number\ or\ a\ date)\r\n
+comment0.text=\r\n Write a description of class RecipeBook here.\r\n\r\n @author (your name)\r\n @version (a version number or a date)\r\n
 comment1.params=title
 comment1.target=RecipeBook(java.lang.String)
-comment1.text=\r\n\ Constructor\ for\ objects\ of\ class\ RecipeBook\r\n
-comment2.params=recipe
-comment2.target=void\ addRecipe(Recipe)
-comment2.text=\r\n\ An\ example\ of\ a\ method\ -\ replace\ this\ comment\ with\ your\ own\r\n\r\n\ @param\ \ y\ \ a\ sample\ parameter\ for\ a\ method\r\n\ @return\ \ \ \ the\ sum\ of\ x\ and\ y\r\n
+comment1.text=\r\n Constructor for objects of class RecipeBook\r\n
+comment2.params=title recipe
+comment2.target=void addRecipe(java.lang.String, Recipe)
 comment3.params=title
-comment3.target=boolean\ removeRecipe(java.lang.String)
-numComments=4
+comment3.target=boolean removeRecipe(java.lang.String)
+comment4.params=title
+comment4.target=Recipe searchRecipe(java.lang.String)
+comment5.target=void displayAllRecipes()
+comment6.params=category
+comment6.target=java.util.ArrayList filterByCategory(java.lang.String)
+comment7.params=category
+comment7.target=Recipe suggestRecipe(java.lang.String)
+numComments=8
