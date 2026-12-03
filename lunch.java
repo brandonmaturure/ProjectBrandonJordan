@@ -5,29 +5,24 @@
  * @author (your name)
  * @version (a version number or a date)
  */
-public class lunch
+public class lunch extends Recipe
 {
     // instance variables - replace the example below with your own
-    private int x;
+    private boolean portable;
 
     /**
      * Constructor for objects of class lunch
      */
-    public lunch()
+    public lunch(String title, int preparationTime, String instructions, boolean portable)
     {
-        // initialise instance variables
-        x = 0;
+        super (title, preparationTime, instructions);
+        this.portable = portable;
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    public String getCategory(){
+        return "Lunch";
+    }
+    public boolean isPortable(){
+        return portable;
     }
 }

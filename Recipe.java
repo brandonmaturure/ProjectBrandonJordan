@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 
 /**
  * Write a description of class Recipe here.
@@ -8,26 +9,51 @@
 public class Recipe
 {
     // instance variables - replace the example below with your own
-    private int x;
+    private String title;
+    private ArrayList<String> ingredients;
+    private int preparationTime;
+    private String instructions;
 
     /**
      * Constructor for objects of class Recipe
      */
-    public Recipe()
+    public Recipe(String title, int preparationTime, String instructions )
     {
-        // initialise instance variables
-        x = 0;
+       this.title= title;
+       this.preparationTime= preparationTime;
+       this.instructions = instructions;
+       ingredients = new ArrayList<String>();
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    public String getTitle(){
+        return title;
     }
-}
+    public ArrayList<String> getIngredients(){
+            return ingredients;
+        }
+    public int getpreparationtime(){
+            return preparationTime;
+        }
+    public String getInstructions(){
+            return instructions;
+    }
+    public void addIngredient(String ingredient){
+                    ingredients.add(ingredient);
+                }
+                 public String getRecipeDetails()
+    {
+        return "Title: " + title
+            + "\nCategory: " + getCategory()
+            + "\nIngredients: " + ingredients
+            + "\nPreparation time: " + preparationTime
+            + " minutes"
+            + "\nInstructions: " + instructions;
+    }
+    
+    public String getCategory(){
+        return "General";
+            }
+        }
+        
+
+
