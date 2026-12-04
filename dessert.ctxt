@@ -10,4 +10,6 @@ comment3.params=
 comment3.target=boolean\ requiresRefrigeration()
 comment4.params=book
 comment4.target=void\ showAllRecipes(RecipeBook)
-numComments=5
+comment5.params=obj
+comment5.target=boolean\ equals(java.lang.Object)
+numComments=6

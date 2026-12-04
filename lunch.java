@@ -31,5 +31,16 @@ public String getCategory(){
 public boolean isPortable(){
         return portable;
     }
+    public boolean equals(Object obj)
+    {
+    if (!(obj instanceof lunch))
+    {
+        return false;
+    }
 
+    lunch other = (lunch) obj;
+
+    return super.equals(other)
+           && portable == other.portable;
+}  
 }

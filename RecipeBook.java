@@ -63,7 +63,34 @@ public RecipeBook()
         dessertRecipes.add(recipe);
     }
 }   
+public ArrayList<Recipe> getRecipes()
+{
+    return recipes;
+}
+public void setRecipes(ArrayList<Recipe> recipes)
+{
+    this.recipes = recipes;
 
+    breakfastRecipes = filterByCategory("Breakfast");
+    lunchRecipes = filterByCategory("Lunch");
+    dinnerRecipes = filterByCategory("Dinner");
+    dessertRecipes = filterByCategory("Dessert");
+}
+public String toString()
+{
+    return "RecipeBook: " + recipes.size() + " recipes";
+}
+public boolean equals(Object obj)
+{
+    if (!(obj instanceof RecipeBook))
+    {
+        return false;
+    }
+
+    RecipeBook other = (RecipeBook) obj;
+
+    return recipes.equals(other.recipes);
+}
 public void addRecipe( String title,int preparationTime, String instructions, String category)
     {
         

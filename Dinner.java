@@ -22,9 +22,21 @@ public class Dinner extends Recipe
         return "Dinner";
     }
 
-    public int getNumberOfServings()
+    public void setNumberOfServings(int numberOfServings)
     {
-        return numberOfServings;
+    this.numberOfServings = numberOfServings;
+    }
+    public boolean equals(Object obj)
+    {
+    if (!(obj instanceof Dinner))
+    {
+        return false;
+    }
+
+    Dinner other = (Dinner) obj;
+
+    return super.equals(other)
+           && numberOfServings == other.numberOfServings;
     }
 }
 
