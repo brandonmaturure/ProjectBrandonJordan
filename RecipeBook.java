@@ -248,15 +248,5 @@ public void displayStatistics()
     System.out.println("Dinner: " + dinnerRecipes.size());
     System.out.println("Dessert: " + dessertRecipes.size());
 }
-public void testFilter()
-{
-    ArrayList<Recipe> result = filterByCategory("Dinner");
 
-    System.out.println(result.size());
-
-    for (Recipe recipe : result)
-    {
-        System.out.println(recipe.getTitle());
-    }
-}
 }
