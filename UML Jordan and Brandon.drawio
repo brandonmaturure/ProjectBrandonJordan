@@ -1,0 +1,97 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Recipe Book UML v2" id="recipebook-uml2">
+    <mxGraphModel dx="2231" dy="1778" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="RecipeBook" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="RecipeBook" vertex="1">
+          <mxGeometry height="577" width="470" x="660" y="-210" as="geometry" />
+        </mxCell>
+        <mxCell id="RecipeBooka" parent="RecipeBook" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- recipes: ArrayList&lt;Recipe&gt;&lt;br&gt;- preparationTime: int&lt;br&gt;- instructions: String&lt;br&gt;- title: String&lt;br&gt;- breakfastRecipes: ArrayList&lt;Recipe&gt;&lt;br&gt;- lunchRecipes: ArrayList&lt;Recipe&gt;&lt;br&gt;- dinnerRecipes: ArrayList&lt;Recipe&gt;&lt;br&gt;- dessertRecipes: ArrayList&lt;Recipe&gt;" vertex="1">
+          <mxGeometry height="144" width="470" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="RecipeBookl" parent="RecipeBook" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="470" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="RecipeBookm" parent="RecipeBook" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ RecipeBook()&lt;br&gt;+ addRecipe(title: String, preparationTime: int, instructions: String,&lt;br&gt;      category: String, ingredients: String...): void&lt;br&gt;+ addRecipe(title: String, preparationTime: int, instructions: String,&lt;br&gt;      category: String): void&lt;br&gt;+ getRecipes(): ArrayList&lt;Recipe&gt;&lt;br&gt;+ setRecipes(recipes: ArrayList&lt;Recipe&gt;): void&lt;br&gt;+ toString(): String&lt;br&gt;+ equals(obj: Object): boolean&lt;br&gt;+ getBreakfastRecipes(): ArrayList&lt;Recipe&gt;&lt;br&gt;+ getLunchRecipes(): ArrayList&lt;Recipe&gt;&lt;br&gt;+ getDinnerRecipes(): ArrayList&lt;Recipe&gt;&lt;br&gt;+ getDessertRecipes(): ArrayList&lt;Recipe&gt;&lt;br&gt;+ removeRecipe(title: String): boolean&lt;br&gt;- loadRecipes(): void&lt;br&gt;+ searchRecipe(title: String): Recipe&lt;br&gt;+ displayAllRecipes(): void&lt;br&gt;+ filterByCategory(category: String): ArrayList&lt;Recipe&gt;&lt;br&gt;+ suggestRecipe(category: String): Recipe&lt;br&gt;+ displayByCategory(category: String): void&lt;br&gt;+ searchByIngredient(ingredient: String): void&lt;br&gt;+ displayQuickRecipes(maxTime: int): void&lt;br&gt;+ displayStatistics(): void" vertex="1">
+          <mxGeometry height="399" width="470" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="Recipe" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Recipe" vertex="1">
+          <mxGeometry height="305" width="380" x="1390" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="Recipea" parent="Recipe" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- title: String&lt;br&gt;- category: String&lt;br&gt;- ingredients: ArrayList&lt;String&gt;&lt;br&gt;- preparationTime: int&lt;br&gt;- instructions: String" vertex="1">
+          <mxGeometry height="93" width="380" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Recipel" parent="Recipe" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="380" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="Recipem" parent="Recipe" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ Recipe(title: String, preparationTime: int, instructions: String)&lt;br&gt;+ displayRecipe(): void&lt;br&gt;+ getTitle(): String&lt;br&gt;+ getIngredients(): ArrayList&lt;String&gt;&lt;br&gt;+ getpreparationtime(): int&lt;br&gt;+ getInstructions(): String&lt;br&gt;+ addIngredient(ingredient: String): void&lt;br&gt;+ getRecipeDetails(): String&lt;br&gt;+ getCategory(): String&lt;br&gt;+ setCategory(category: String): void" vertex="1">
+          <mxGeometry height="178" width="380" y="127" as="geometry" />
+        </mxCell>
+        <mxCell id="Breakfast" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Breakfast" vertex="1">
+          <mxGeometry height="186" width="270" x="160" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="Breakfasta" parent="Breakfast" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- quickPreparation: boolean" vertex="1">
+          <mxGeometry height="25" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Breakfastl" parent="Breakfast" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="270" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="Breakfastm" parent="Breakfast" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ Breakfast(title: String, preparationTime: int,&lt;br&gt;      instructions: String, quickPreparation: boolean)&lt;br&gt;+ showAllRecipes(book: RecipeBook): void&lt;br&gt;+ getCategory(): String&lt;br&gt;+ isQuickPreparation(): boolean&lt;br&gt;+ setQuickPreparation(quickPreparation: boolean): void&lt;br&gt;+ equals(obj: Object): boolean" vertex="1">
+          <mxGeometry height="127" width="270" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="Lunch" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="lunch" vertex="1">
+          <mxGeometry height="169" width="270" x="705" y="858" as="geometry" />
+        </mxCell>
+        <mxCell id="Luncha" parent="Lunch" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- portable: boolean" vertex="1">
+          <mxGeometry height="25" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Lunchl" parent="Lunch" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="270" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="Lunchm" parent="Lunch" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ lunch(title: String, preparationTime: int,&lt;br&gt;      instructions: String, portable: boolean)&lt;br&gt;+ showAllRecipes(book: RecipeBook): void&lt;br&gt;+ getCategory(): String&lt;br&gt;+ isPortable(): boolean&lt;br&gt;+ equals(obj: Object): boolean" vertex="1">
+          <mxGeometry height="110" width="270" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="Dinner" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Dinner" vertex="1">
+          <mxGeometry height="152" width="270" x="1330" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="Dinnera" parent="Dinner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- numberOfServings: int" vertex="1">
+          <mxGeometry height="25" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Dinnerl" parent="Dinner" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="270" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="Dinnerm" parent="Dinner" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ Dinner(title: String, preparationTime: int,&lt;br&gt;      instructions: String, numberOfServings: int)&lt;br&gt;+ getCategory(): String&lt;br&gt;+ setNumberOfServings(numberOfServings: int): void&lt;br&gt;+ equals(obj: Object): boolean" vertex="1">
+          <mxGeometry height="93" width="270" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="Dessert" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="dessert" vertex="1">
+          <mxGeometry height="169" width="270" x="1840" y="781.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Desserta" parent="Dessert" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="- requiresRefrigeration: boolean" vertex="1">
+          <mxGeometry height="25" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Dessertl" parent="Dessert" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="270" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="Dessertm" parent="Dessert" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" value="+ dessert(title: String, preparationTime: int,&lt;br&gt;      instructions: String, requiresRefrigeration: boolean)&lt;br&gt;+ getCategory(): String&lt;br&gt;+ requiresRefrigeration(): boolean&lt;br&gt;+ showAllRecipes(book: RecipeBook): void&lt;br&gt;+ equals(obj: Object): boolean" vertex="1">
+          <mxGeometry height="110" width="270" y="59" as="geometry" />
+        </mxCell>
+        <mxCell id="inhBreakfast" edge="1" parent="1" source="Breakfast" style="endArrow=block;endSize=14;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="Recipe" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inhLunch" edge="1" parent="1" source="Lunch" style="endArrow=block;endSize=14;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="Recipe" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inhDinner" edge="1" parent="1" source="Dinner" style="endArrow=block;endSize=14;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="Recipe" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inhDessert" edge="1" parent="1" source="Dessert" style="endArrow=block;endSize=14;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="Recipe" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="asc1" edge="1" parent="1" source="RecipeBook" style="endArrow=open;endFill=0;endSize=10;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" target="Recipe" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
