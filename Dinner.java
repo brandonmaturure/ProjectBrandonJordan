@@ -38,6 +38,10 @@ public class Dinner extends Recipe
     return super.equals(other)
            && numberOfServings == other.numberOfServings;
     }
+    public int getNumberOfServings()
+    {
+    return numberOfServings;
+    }
 }
 
     

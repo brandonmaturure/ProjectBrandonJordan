@@ -22,7 +22,10 @@ public class dessert extends Recipe
                 this.requiresRefrigeration = requiresRefrigeration;
     
     }
-    
+    public void setRequiresRefrigeration(boolean value)
+    {
+    this.requiresRefrigeration = value;
+   }
      
     public String getCategory(){
         return "Dessert";

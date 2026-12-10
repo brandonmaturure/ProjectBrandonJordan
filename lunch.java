@@ -18,6 +18,10 @@ private boolean portable;
         super (title, preparationTime, instructions);
         this.portable = portable;
     }
+    public void setPortable(boolean portable)
+{
+    this.portable = portable;
+}
 public void showAllRecipes(RecipeBook book)
 {
     for (Recipe recipe : book.getLunchRecipes())

@@ -10,9 +10,6 @@ import java.util.Random;
 public class RecipeBook
 {
 private ArrayList<Recipe> recipes;
-private int preparationTime;
-private String instructions;   
-private String title;
 private ArrayList<Recipe> breakfastRecipes;
 private ArrayList<Recipe> lunchRecipes;
 private ArrayList<Recipe> dinnerRecipes;
@@ -27,42 +24,57 @@ public RecipeBook()
 
     loadRecipes();
 }
- public void addRecipe(String title, int preparationTime,
+public void addRecipe(String title, int preparationTime,
                       String instructions, String category,
                       String... ingredients)
 {
-    Recipe recipe = new Recipe(title, preparationTime,
-                               instructions);
+    Recipe recipe;
 
-    recipe.setCategory(category);
+    if (category.equalsIgnoreCase("Breakfast"))
+    {
+        recipe = new Breakfast(title, preparationTime,
+                               instructions, false);
+
+        breakfastRecipes.add(recipe);
+    }
+    else if (category.equalsIgnoreCase("Lunch"))
+    {
+        recipe = new lunch(title, preparationTime,
+                           instructions, false);
+
+        lunchRecipes.add(recipe);
+    }
+    else if (category.equalsIgnoreCase("Dinner"))
+    {
+        recipe = new Dinner(title, preparationTime,
+                            instructions, 1);
+
+        dinnerRecipes.add(recipe);
+    }
+    else if (category.equalsIgnoreCase("Dessert"))
+    {
+        recipe = new dessert(title, preparationTime,
+                             instructions, false);
+
+        dessertRecipes.add(recipe);
+    }
+    else
+    {
+        recipe = new Recipe(title, preparationTime,
+                            instructions);
+
+        recipe.setCategory(category);
+    }
 
     for (String ingredient : ingredients)
     {
-        recipe.addIngredient(ingredient);
+        recipe.addIngredient(ingredient.trim());
     }
 
     recipes.add(recipe);
+}
 
-    if (category.equals("Breakfast"))
-    {
-        breakfastRecipes.add(recipe);
-    }
 
-    if (category.equals("Lunch"))
-    {
-        lunchRecipes.add(recipe);
-    }
-
-    if (category.equals("Dinner"))
-    {
-        dinnerRecipes.add(recipe);
-    }
-
-    if (category.equals("Dessert"))
-    {
-        dessertRecipes.add(recipe);
-    }
-}   
 public ArrayList<Recipe> getRecipes()
 {
     return recipes;
@@ -91,11 +103,7 @@ public boolean equals(Object obj)
 
     return recipes.equals(other.recipes);
 }
-public void addRecipe( String title,int preparationTime, String instructions, String category)
-    {
-        
-        recipes.add(new Recipe(title,preparationTime, instructions));
-    }
+
     public ArrayList<Recipe> getBreakfastRecipes()
 {
     return breakfastRecipes;

@@ -9,4 +9,6 @@ comment3.params=numberOfServings
 comment3.target=void\ setNumberOfServings(int)
 comment4.params=obj
 comment4.target=boolean\ equals(java.lang.Object)
-numComments=5
+comment5.params=
+comment5.target=int\ getNumberOfServings()
+numComments=6

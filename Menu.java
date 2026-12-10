@@ -11,132 +11,170 @@ public class Menu
 
         while (choice != 0)
         {
-            System.out.println("\n===== RECIPE BOOK MENU =====");
+            System.out.println("\n===== RECIPE BOOK =====");
             System.out.println("1. Display all recipes");
-            System.out.println("2. Display recipes by category");
+            System.out.println("2. Display by category");
             System.out.println("3. Search for a recipe");
             System.out.println("4. Search by ingredient");
             System.out.println("5. Display quick recipes");
-            System.out.println("6. Suggest a random recipe");
+            System.out.println("6. Suggest a recipe");
             System.out.println("7. Add a recipe");
             System.out.println("8. Remove a recipe");
             System.out.println("9. Display statistics");
+            System.out.println("10. Modify special attributes");
             System.out.println("0. Exit");
 
             System.out.print("Enter your choice: ");
-             choice = scanner.nextInt();
+            choice = scanner.nextInt();
             scanner.nextLine();
 
-            switch (choice)
+            if (choice == 1)
             {
-                case 1:
-                    book.displayAllRecipes();
-                    break;
+                book.displayAllRecipes();
+            }
+            else if (choice == 2)
+            {
+                System.out.print("Enter category: ");
+                book.displayByCategory(scanner.nextLine());
+            }
+            else if (choice == 3)
+            {
+                System.out.print("Enter title: ");
+                Recipe recipe = book.searchRecipe(scanner.nextLine());
 
-                case 2:
-                    System.out.print("Enter category: ");
-                    String category = scanner.nextLine();
+                if (recipe != null)
+                {
+                    recipe.displayRecipe();
+                }
+                else
+                {
+                    System.out.println("Recipe not found.");
+                }
+            }
+            else if (choice == 4)
+            {
+                System.out.print("Enter ingredient: ");
+                book.searchByIngredient(scanner.nextLine());
+            }
+            else if (choice == 5)
+            {
+                System.out.print("Enter maximum time: ");
+                book.displayQuickRecipes(scanner.nextInt());
+                scanner.nextLine();
+            }
+            else if (choice == 6)
+            {
+                System.out.print("Enter category: ");
+                Recipe recipe = book.suggestRecipe(scanner.nextLine());
 
-                    book.displayByCategory(category);
-                    break;
+                if (recipe != null)
+                {
+                    recipe.displayRecipe();
+                }
+                else
+                {
+                    System.out.println("No recipe found.");
+                }
+            }
+            else if (choice == 7)
+            {
+                System.out.print("Enter title: ");
+                String title = scanner.nextLine();
 
-                case 3:
-                    System.out.print("Enter recipe title: ");
-                    String title = scanner.nextLine();
+                System.out.print("Enter preparation time: ");
+                int time = scanner.nextInt();
+                scanner.nextLine();
 
-                    Recipe recipe = book.searchRecipe(title);
+                System.out.print("Enter instructions: ");
+                String instructions = scanner.nextLine();
 
-                    if (recipe != null)
-                    {
-                        recipe.displayRecipe();
-                    }
-                    else
-                    {
-                        System.out.println("Recipe not found.");
-                    }
-                    break;
+                System.out.print("Enter category: ");
+                String category = scanner.nextLine();
 
-                case 4:
-                    System.out.print("Enter ingredient: ");
-                    String ingredient = scanner.nextLine();
+                System.out.print("Enter ingredients separated by commas: ");
+                String[] ingredients = scanner.nextLine().split(",");
 
-                    book.searchByIngredient(ingredient);
-                    break;
+                book.addRecipe(title, time, instructions,
+                               category, ingredients);
+            }
+            else if (choice == 8)
+            {
+                System.out.print("Enter title: ");
 
-                case 5:
-                    System.out.print("Enter maximum preparation time: ");
-                    int maxTime = scanner.nextInt();
+                if (book.removeRecipe(scanner.nextLine()))
+                {
+                    book.setRecipes(book.getRecipes());
+                    System.out.println("Recipe removed.");
+                }
+                else
+                {
+                    System.out.println("Recipe not found.");
+                }
+            }
+            else if (choice == 9)
+            {
+                book.displayStatistics();
+            }
+            else if (choice == 10)
+            {
+                System.out.print("Enter recipe title: ");
+                Recipe recipe = book.searchRecipe(scanner.nextLine());
+
+                if (recipe instanceof Breakfast)
+                {
+                    Breakfast b = (Breakfast) recipe;
+
+                    System.out.println("Quick preparation: "
+                                       + b.isQuickPreparation());
+
+                    System.out.print("Quick preparation (true/false): ");
+                    b.setQuickPreparation(scanner.nextBoolean());
                     scanner.nextLine();
+                }
+                else if (recipe instanceof Dinner)
+                {
+                    Dinner d = (Dinner) recipe;
 
-                    book.displayQuickRecipes(maxTime);
-                    break;
+                    System.out.println("Current servings: "
+                                       + d.getNumberOfServings());
 
-                case 6:
-                    System.out.print("Enter category: ");
-                    String selectedCategory = scanner.nextLine();
-
-                    Recipe suggestion = 
-                        book.suggestRecipe(selectedCategory);
-
-                    if (suggestion != null)
-                    {
-                        suggestion.displayRecipe();
-                    }
-                    else
-                    {
-                        System.out.println("No recipe found.");
-                    }
-                    break;
-
-                case 7:
-                    System.out.print("Enter recipe title: ");
-                    String newTitle = scanner.nextLine();
-
-                    System.out.print("Enter preparation time: ");
-                    int time = scanner.nextInt();
+                    System.out.print("Enter number of servings: ");
+                    d.setNumberOfServings(scanner.nextInt());
                     scanner.nextLine();
+                }
+                else if (recipe instanceof lunch)
+                {
+                    lunch l = (lunch) recipe;
 
-                    System.out.print("Enter instructions: ");
-                    String instructions = scanner.nextLine();
+                    System.out.println("Portable: " + l.isPortable());
 
-                    System.out.print("Enter category: ");
-                    String newCategory = scanner.nextLine();
+                    System.out.print("Portable (true/false): ");
+                    l.setPortable(scanner.nextBoolean());
+                    scanner.nextLine();
+                }
+                else if (recipe instanceof dessert)
+                {
+                    dessert d = (dessert) recipe;
 
-                    System.out.print("Enter ingredients separated by commas: ");
-                    String[] ingredients = 
-                        scanner.nextLine().split(",\\s*");
+                    System.out.println("Requires refrigeration: "
+                                       + d.requiresRefrigeration());
 
-                    book.addRecipe(newTitle, time, instructions,
-                                   newCategory, ingredients);
-
-                    System.out.println("Recipe added successfully.");
-                    break;
-
-                case 8:
-                    System.out.print("Enter recipe title to remove: ");
-                    String removeTitle = scanner.nextLine();
-
-                    if (book.removeRecipe(removeTitle))
-                    {
-                        book.setRecipes(book.getRecipes());
-                        System.out.println("Recipe removed.");
-                    }
-                    else
-                    {
-                        System.out.println("Recipe not found.");
-                    }
-                    break;
-
-                case 9:
-                    book.displayStatistics();
-                    break;
-
-                case 0:
-                    System.out.println("Thank you for using Recipe Book!");
-                    break;
-
-                default:
-                    System.out.println("Invalid choice. Try again.");
+                    System.out.print("Refrigeration (true/false): ");
+                    d.setRequiresRefrigeration(scanner.nextBoolean());
+                    scanner.nextLine();
+                }
+                else
+                {
+                    System.out.println("No special attributes found.");
+                }
+            }
+            else if (choice == 0)
+            {
+                System.out.println("Goodbye!");
+            }
+            else
+            {
+                System.out.println("Invalid choice.");
             }
         }
 

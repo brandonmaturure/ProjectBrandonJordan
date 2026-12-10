@@ -32,7 +32,7 @@ public class Recipe
     public void displayRecipe()
 {
     System.out.println("Title: " + title);
-    System.out.println("Category: " + category);
+    System.out.println("Category: " + getCategory());
     System.out.println("Ingredients: " + ingredients);
     System.out.println("Preparation time: " + preparationTime + " minutes");
     System.out.println("Instructions: " + instructions);
